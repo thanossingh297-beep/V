@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No-Model Image Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            display: inline-block;
+            margin-top: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+        }
+        .btn-generate { background-color: #28a745; }
+        .btn-generate:hover { background-color: #218838; }
+        .btn-download { background-color: #007bff; }
+        .btn-download:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+
+    <h1>🎨 Pure Code Image Generator (No AI Model)</h1>
+    <p>Yeh tool bina kisi AI model ke HTML5 aur Math ka use karke har baar ek nayi image banata hai.</p>
+
+    <div class="container">
+        <!-- Image Box -->
+        <canvas id="imageCanvas" width="400" height="400"></canvas>
+        <br>
+        <!-- Buttons -->
+        <button class="btn-generate" onclick="generateRandomImage()">Generate Image</button>
+        <button class="btn-download" onclick="downloadImage()">Download Image</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Function to generate random colors
+        function getRandomColor() {
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            return `rgb(${r},${g},${b})`;
+        }
+
+        // Main Image Generation Logic (No AI, Pure Logic)
+        function generateRandomImage() {
+            // Clear canvas background
+            ctx.fillStyle = getRandomColor();
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Draw 50 random shapes to create unique abstract art
+            for (let i = 0; i < 50; i++) {
+                ctx.beginPath();
+                
+                let shapeType = Math.floor(Math.random() * 3);
+                let x = Math.random() * canvas.width;
+                let y = Math.random() * canvas.height;
+                let size = Math.random() * 80 + 10;
+
+                ctx.fillStyle = getRandomColor();
+                ctx.globalAlpha = Math.random(); // Random transparency
+
+                if (shapeType === 0) {
+                    // Draw Circle
+                    ctx.arc(x, y, size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (shapeType === 1) {
+                    // Draw Rectangle
+                    ctx.fillRect(x, y, size, size * (Math.random() + 0.5));
+                } else {
+                    // Draw Triangle
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + size, y + size);
+                    ctx.lineTo(x - size, y + size);
+                    ctx.fill();
+                }
+            }
+            // Reset transparency
+            ctx.globalAlpha = 1.0; 
+        }
+
+        // Function to download the generated image
+        function downloadImage() {
+            const link = document.createElement('a');
+            link.download = 'my_code_generated_image.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Generate an image on first load
+        window.onload = generateRandomImage;
+    </script>
+
+</body>
+</html>
+
